@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Horarios Vespertino · Sec. General N° 6</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Horarios Vesp" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --int-bg: #dcfce7;
+      --int-text: #166534;
+      --int-border: #86efac;
+      --emo-bg: #fef3c7;
+      --emo-text: #92400e;
+      --emo-border: #fde68a;
+      --free-bg: #f8fafc;
+      --free-text: #94a3b8;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding-bottom: 32px;
+    }
+
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 16px 16px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.2);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .school-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .school-sub {
+      font-size: 12px;
+      color: #94a3b8;
+      margin: 2px 0 0;
+    }
+
+    .offline-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+
+    .offline-badge.is-offline {
+      background: rgba(251, 191, 36, 0.2);
+      color: #fde68a;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px;
+      border-radius: 11px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    .controls-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .search-input, .select-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--surface-2);
+      outline: none;
+    }
+
+    .search-input:focus, .select-input:focus {
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .clear-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .day-pills {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+
+    .day-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 2px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .day-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .fav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .fav-bar button {
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .teacher-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .teacher-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .teacher-item:active {
+      transform: scale(0.99);
+    }
+
+    .teacher-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 3px;
+    }
+
+    .teacher-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .detail-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+
+    .pin-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pin-btn.pinned {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .back-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0 0 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mag-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .pill-hist { background: #e0e7ff; color: #3730a3; }
+    .pill-foce { background: #ccfbf1; color: #115e59; }
+    .pill-geo  { background: #e0f2fe; color: #075985; }
+
+    .slot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .slot-row {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .slot-row.free {
+      background: var(--free-bg);
+      border-style: dashed;
+      color: var(--free-text);
+    }
+
+    .slot-row.int_cur {
+      background: var(--int-bg);
+      border-color: var(--int-border);
+      color: var(--int-text);
+    }
+
+    .slot-row.edu_emo {
+      background: var(--emo-bg);
+      border-color: var(--emo-border);
+      color: var(--emo-text);
+    }
+
+    .slot-row.subj-hist {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+    }
+
+    .slot-row.subj-foce {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+    }
+
+    .slot-row.subj-geo {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+
+    .slot-time {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .slot-time span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+
+    .slot-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .slot-group {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .slot-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .recess-divider {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      background: #e2e8f0;
+      padding: 4px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .week-day-block {
+      margin-top: 14px;
+    }
+
+    .week-day-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .group-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .group-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 10px 6px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .group-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div>
+        <h1 class="school-title">Esc. Sec. General N° 6</h1>
+        <p class="school-sub">Horarios Turno Vespertino · 2026–2027</p>
+      </div>
+      <div id="netStatus" class="offline-badge">Listo sin conexión</div>
+    </div>
+    <div class="mode-tabs">
+      <button class="mode-btn active" data-mode="docente">Por Docente</button>
+      <button class="mode-btn" data-mode="grupo">Por Grupo</button>
+      <button class="mode-btn" data-mode="hora">Por Hora</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="favContainer"></div>
+    <div id="app"></div>
+  </main>
+
+  <script>
+    const TEACHERS = [{"id":1,"n":"MA. CARMEN LONA RAMÍREZ","h":"35","d":"ESPAÑOL","s":{"Lunes":["3° J","1° K","1° I","1° L","1° J","1° G","1° H"],"Martes":["1° I","3° J","1° J","1° K","1° L","1° H","1° G"],"Miércoles":["1° K","3° J","1° L","1° G","1° J","1° I","1° H"],"Jueves":["1° L","1° K","1° J","1° G","1° H","3° J","1° I"],"Viernes":["1° K","1° G","1° J","1° H","1° L","1° I","3° J"]}},{"id":2,"n":"NATALIA MONTSERRAT MARTÍNEZ OROZCO","h":"20, T, I","d":"ESPAÑOL","s":{"Lunes":[null,null,"2° H","2° J","2° I",{"g":"2° G","t":"int_cur"},"2° G"],"Martes":[null,null,"2° H","2° G","2° J",null,"2° I"],"Miércoles":[null,null,"2° J","2° I",{"g":"2° J","t":"edu_emo"},"2° G","2° H"],"Jueves":["2° J","2° I","2° H","2° G",null,null,null],"Viernes":[null,null,null,"2° H","2° J","2° G","2° I"]}},{"id":3,"n":"ANA DOLORES MARTINEZ ZAVALA","h":"10","d":"ESPAÑOL","s":{"Lunes":[null,null,null,null,null,"2° K","2° L"],"Martes":[null,"2° K",null,"2° L",null,null,null],"Miércoles":["2° L","2° K",null,null,null,null,null],"Jueves":[null,"2° L","2° K",null,null,null,null],"Viernes":["2° L","2° K",null,null,null,null,null]}},{"id":4,"n":"KARLA PAOLA OLIVA VÁZQUEZ","h":"15, T, I","d":"ESPAÑOL","s":{"Lunes":["3° G","3° H","3° I",{"g":"3° G","t":"edu_emo"},{"g":"3° K","t":"int_cur"},null,null],"Martes":["3° I","3° G","3° H",null,null,null,null],"Miércoles":["3° I","3° H","3° G",null,null,null,null],"Jueves":["3° I","3° H","3° G",null,null,null,null],"Viernes":["3° H","3° G","3° I",null,null,null,null]}},{"id":5,"n":"GERARDO VILLAFAÑA MARTÍNEZ","h":"10","d":"ESPAÑOL","s":{"Lunes":[null,"3° L","3° K",null,null,null,null],"Martes":[null,"3° L","3° K",null,null,null,null],"Miércoles":[null,null,"3° K","3° L",null,null,null],"Jueves":[null,"3° L",null,"3° K",null,null,null],"Viernes":[null,"3° L","3° K",null,null,null,null]}},{"id":6,"n":"GUSTAVO MÉNDEZ OLIVARES","h":"30, T, T","d":"MATEMÁTICAS","s":{"Lunes":["1° J","1° I",null,"1° H","1° L","1° K","1° G"],"Martes":["1° L","1° G","1° H","1° J",null,"1° I","1° K"],"Miércoles":[null,"1° L","1° H","1° K","1° I","1° J","1° G"],"Jueves":["1° J","1° H","1° G","1° K","1° L","1° I",{"g":"3° K","t":"edu_emo"}],"Viernes":["1° I","1° H","1° G","1° J","1° K",{"g":"3° L","t":"edu_emo"},"1° L"]}},{"id":7,"n":"CECILIA GODINEZ LÓPEZ","h":"20, T, I","d":"MATEMÁTICAS","s":{"Lunes":["2° J",null,"2° I","2° G",{"g":"2° J","t":"int_cur"},"2° H",null],"Martes":[null,"2° G","2° I","2° J","2° H",{"g":"2° G","t":"edu_emo"},null],"Miércoles":[null,"2° I","2° H","2° J","2° G",null,null],"Jueves":["2° I","2° J",null,"2° H","2° G",null,null],"Viernes":["2° H","2° I","2° J","2° G",null,null,null]}},{"id":8,"n":"MARCED PRIETO PRIETO","h":"15","d":"MATEMÁTICAS","s":{"Lunes":["3° H","3° I","3° G",null,null,null,null],"Martes":["3° H","3° I","3° G",null,null,null,null],"Miércoles":["3° G","3° I","3° H",null,null,null,null],"Jueves":["3° H","3° G","3° I",null,null,null,null],"Viernes":["3° G","3° I","3° H",null,null,null,null]}},{"id":9,"n":"MARÍA DOLORES ALMANZA MOSQUEDA","h":"15, I","d":"MATEMÁTICAS","s":{"Lunes":["3° K","3° J","3° L",null,null,null,null],"Martes":["3° J","3° K",null,"3° L",null,null,null],"Miércoles":["3° K","3° L","3° J",null,null,null,null],"Jueves":["3° J",{"g":"3° J","t":"int_cur"},"3° K","3° L",null,null,null],"Viernes":["3° K","3° J","3° L",null,null,null,null]}},{"id":10,"n":"ISRAEL ARTURO ARRIAGA VILLANUEVA","h":"10","d":"MATEMÁTICAS","s":{"Lunes":[null,null,null,null,null,"2° L","2° K"],"Martes":[null,null,null,null,null,"2° K","2° L"],"Miércoles":[null,null,null,null,null,"2° K","2° L"],"Jueves":[null,null,null,null,null,"2° K","2° L"],"Viernes":[null,null,null,null,null,"2° L","2° K"]}},{"id":11,"n":"LIZBETH MUÑOZ HERNÁNDEZ","h":"21","d":"INGLÉS","s":{"Lunes":[null,null,null,"3° J",null,null,null],"Martes":[null,null,"3° J","3° H","3° K","3° I","3° L"],"Miércoles":[null,null,"3° L","3° G","2° L","3° K","3° K"],"Jueves":[null,null,"2° L","3° J","3° I","3° H","3° G"],"Viernes":[null,null,"2° L","3° I","3° G","3° H","3° L"]}},{"id":12,"n":"MARIO RENE HERNÁNDEZ MENDIOLA","h":"9","d":"INGLÉS","s":{"Lunes":[null,null,null,null,"1° G","1° H","1° I"],"Martes":[null,null,null,null,null,null,null],"Miércoles":[null,null,null,null,"1° H","1° G","1° I"],"Jueves":[null,null,null,null,null,null,null],"Viernes":[null,null,null,"1° I","1° G","1° H",null]}},{"id":13,"n":"SALVADOR URIEL ORTÍZ SEGURA","h":"9","d":"INGLÉS","s":{"Lunes":["1° K","1° J","1° L",null,null,null,null],"Martes":["1° J","1° K",null,"1° L",null,null,null],"Miércoles":["1° L","1° J","1° K",null,null,null,null],"Jueves":[null,null,null,null,null,null,null],"Viernes":[null,null,null,null,null,null,null]}},{"id":14,"n":"JUAN ANTONIO HERRERA GAVIA","h":"15","d":"INGLÉS","s":{"Lunes":["2° K","2° I",null,"2° K","2° G","2° J","2° H"],"Martes":[null,null,null,null,"2° I","2° H","2° G"],"Miércoles":[null,null,null,"2° G","2° H","2° J","2° I"],"Jueves":[null,null,null,null,"2° K",null,"2° J"],"Viernes":[null,null,null,null,null,null,null]}},{"id":15,"n":"MARÍA DE LOS ANGELES ELIZARRARAZ HDEZ","h":"12","d":"BIOLOGÍA","s":{"Lunes":["1° I","1° G","1° H",null,null,null,null],"Martes":["1° H","1° I","1° G",null,null,null,null],"Miércoles":["1° I","1° H","1° G",null,null,null,null],"Jueves":["1° I","1° G","1° H",null,null,null,null],"Viernes":[null,null,null,null,null,null,null]}},{"id":16,"n":"VICTOR HUGO SANDOVAL RODRÍGUEZ","h":"12","d":"BIOLOGÍA","s":{"Lunes":[null,null,null,"1° K",null,"1° J","1° L"],"Martes":[null,null,null,null,null,"1° J","1° L"],"Miércoles":[null,null,null,null,null,"1° K","1° J"],"Jueves":[null,null,null,null,"1° J","1° L","1° K"],"Viernes":[null,null,null,null,null,"1° L","1° K"]}},{"id":17,"n":"LUÍS RAMOS ORTEGA","h":"6","d":"FÍSICA","s":{"Lunes":["2° G",null,null,null,null,null,null],"Martes":["2° G",null,null,null,null,null,null],"Miércoles":["2° G",null,null,null,null,null,null],"Jueves":["2° G",null,null,null,null,null,null],"Viernes":["2° G","2° G",null,null,null,null,null]}},{"id":18,"n":"ZAID MOISÉS TAPIA CORONA","h":"12","d":"FÍSICA","s":{"Lunes":["2° L","2° L","2° K",null,null,null,null],"Martes":["2° K","2° L",null,null,null,null,null],"Miércoles":["2° K","2° L","2° K",null,null,null,null],"Jueves":["2° L","2° K",null,null,null,null,null],"Viernes":["2° K","2° L",null,null,null,null,null]}},{"id":19,"n":"JOSÉ SAMUEL BENAVIDES ARIAS","h":"18, T, I","d":"FÍSICA","s":{"Lunes":[null,null,null,null,"2° H","2° I","2° J"],"Martes":["2° H","2° H","2° J","2° I",null,null,null],"Miércoles":["2° H","2° J","2° I",null,null,null,null],"Jueves":[null,"2° H",{"g":"1° L","t":"int_cur"},"2° J","2° I",null,null],"Viernes":["2° J","2° H","2° I",{"g":"2° K","t":"edu_emo"},"2° I","2° J",null]}},{"id":20,"n":"MAYRA LUCIA NUÑEZ MENDOZA","h":"18, T, I","d":"QUÍMICA","s":{"Lunes":["3° I","3° G",{"g":"3° H","t":"int_cur"},"3° H",null,null,null],"Martes":["3° G","3° H","3° I",null,null,null,null],"Miércoles":["3° H","3° G","3° I","3° I",{"g":"1° L","t":"edu_emo"},null,null],"Jueves":["3° G","3° I","3° H","3° H",null,null,null],"Viernes":["3° I","3° H","3° G","3° G",null,null,null]}},{"id":21,"n":"PAOLA GUADALUPE PALOMARES MURILLO","h":"18, T, I","d":"QUÍMICA","s":{"Lunes":[null,null,null,"3° L","3° L","3° J","3° K"],"Martes":[null,null,null,"3° K","3° L","3° J","3° J"],"Miércoles":[null,null,null,{"g":"3° J","t":"edu_emo"},"3° K","3° J","3° L"],"Jueves":[null,null,null,null,"3° K","3° L","3° J"],"Viernes":[null,null,{"g":"2° K","t":"int_cur"},"3° L","3° J","3° K","3° K"]}},{"id":22,"n":"CLAUDIA MACIAS GONZÁLEZ","h":"4","d":"GEOGRAFÍA","s":{"Lunes":[null,null,null,null,null,null,null],"Martes":["1° G",null,null,null,null,null,null],"Miércoles":["1° G",null,null,null,null,null,null],"Jueves":["1° G",null,null,null,null,null,null],"Viernes":["1° G",null,null,null,null,null,null]}},{"id":23,"n":"FRANCISCO JAVIER PUERTA LOPEZ","h":"16, I","d":"GEOGRAFÍA","s":{"Lunes":[null,"1° L","1° K","1° I",null,null,null],"Martes":["1° K","1° J","1° I",null,null,null,null],"Miércoles":["1° J","1° I",{"g":"1° I","t":"int_cur"},"1° L",null,null,null],"Jueves":["1° K","1° J","1° I","1° L",null,null,null],"Viernes":["1° J","1° K","1° L",null,null,null,null]}},{"id":24,"n":"ESTANISLAO DAVID GARIBAY FERNÁNDEZ","h":"22","d":"HISTORIA","s":{"Lunes":["2° H","2° J","2° L","2° I","1° K",null,null],"Martes":["2° I","2° J","1° K","2° K","2° L",null,null],"Miércoles":["2° I","2° H",null,"2° L","2° K",null,null],"Jueves":["2° H",null,"2° J","2° K","2° L",null,null],"Viernes":[null,"2° J","2° H","2° I","2° K",null,null]}},{"id":25,"n":"RAMÓN ARTURO GALLAGA CISNEROS","h":"4, T, I","d":"HISTORIA","s":{"Lunes":[{"g":"1° H","t":"int_cur"},"2° G",null,null,null,null,null],"Martes":[null,null,null,null,null,null,null],"Miércoles":[null,"2° G",null,null,null,null,null],"Jueves":[null,"2° G",null,null,null,null,null],"Viernes":[null,{"g":"1° J","t":"edu_emo"},"2° G",null,null,null,null]}},{"id":26,"n":"GENOVEVA AYALA RENTERIA","h":"8","d":"HISTORIA","s":{"Lunes":[null,null,null,null,"1° I",null,"1° J"],"Martes":[null,null,null,null,"1° J",null,"1° I"],"Miércoles":[null,null,null,null,null,null,null],"Jueves":[null,null,null,null,null,"1° G","1° H"],"Viernes":[null,null,null,null,null,"1° G","1° H"]}},{"id":27,"n":"JOSÉ MARTÍN ESTRADA VARGAS","h":"4","d":"HISTORIA","s":{"Lunes":["3° L",null,null,null,null,null,null],"Martes":[null,null,null,null,null,null,null],"Miércoles":["3° L",null,null,null,null,null,null],"Jueves":["3° L",null,null,null,null,null,null],"Viernes":["3° L",null,null,null,null,null,null]}},{"id":28,"n":"SANTIAGO RAMÍREZ ALVARADO","h":"16","d":"FOCE","s":{"Lunes":["1° L","3° K","1° J","1° G",null,null,null],"Martes":["3° L","1° L",null,"1° H","1° G","1° K",null],"Miércoles":["1° H","1° K","1° J","1° I",null,null,null],"Jueves":["3° K","1° I","3° L",null,null,null,null],"Viernes":[null,null,null,null,null,null,null]}},{"id":29,"n":"EDITH MIREYA PEREZ ARREDONDO","h":"6","d":"FOCE","s":{"Lunes":["2° I","2° K","2° J",null,null,null,null],"Martes":["2° J","2° I","2° K",null,null,null,null],"Miércoles":[null,null,null,null,null,null,null],"Jueves":[null,null,null,null,null,null,null],"Viernes":[null,null,null,null,null,null,null]}},{"id":30,"n":"FÁTIMA CONCEPCIÓN CARBAJAL NAVARRO","h":"10, T, I","d":"FOCE","s":{"Lunes":[null,null,null,null,null,"3° I","3° G"],"Martes":[null,null,null,null,null,"2° L","3° I"],"Miércoles":[null,null,null,null,null,"3° G","3° H"],"Jueves":[null,null,null,null,"3° J","2° L",{"g":"2° I","t":"edu_emo"}],"Viernes":[null,null,null,null,{"g":"3° L","t":"int_cur"},"3° J","3° H"]}},{"id":31,"n":"MARÍA MAGDALENA MACIAS GONZÁLEZ","h":"22, 4, 4","d":"HIST/GEO/FOCE","s":{"Lunes":[null,null,{"g":"3° J","s":"HISTORIA"},{"g":"3° I","s":"HISTORIA"},{"g":"3° H","s":"HISTORIA"},{"g":"3° G","s":"HISTORIA"},{"g":"3° J","s":"HISTORIA"}],"Martes":[null,{"g":"1° H","s":"GEOGRAFÍA"},{"g":"2° G","s":"FOCE"},{"g":"3° G","s":"HISTORIA"},{"g":"3° H","s":"HISTORIA"},{"g":"1° L","s":"HISTORIA"},{"g":"3° K","s":"HISTORIA"}],"Miércoles":[{"g":"3° J","s":"HISTORIA"},null,null,{"g":"3° K","s":"HISTORIA"},{"g":"3° I","s":"HISTORIA"},{"g":"1° H","s":"GEOGRAFÍA"},{"g":"1° L","s":"HISTORIA"}],"Jueves":[{"g":"1° H","s":"GEOGRAFÍA"},{"g":"3° K","s":"HISTORIA"},{"g":"2° G","s":"FOCE"},{"g":"3° I","s":"HISTORIA"},{"g":"3° G","s":"HISTORIA"},{"g":"2° H","s":"FOCE"},{"g":"3° H","s":"HISTORIA"}],"Viernes":[{"g":"1° H","s":"GEOGRAFÍA"},{"g":"3° K","s":"HISTORIA"},{"g":"3° J","s":"HISTORIA"},{"g":"3° H","s":"HISTORIA"},{"g":"3° I","s":"HISTORIA"},{"g":"3° G","s":"HISTORIA"},{"g":"2° H","s":"FOCE"}]}},{"id":32,"n":"JORGE ENRIQUE GONZÁLEZ GÓMEZ","h":"9","d":"ARTES","s":{"Lunes":[null,null,null,null,"3° G","3° H","3° I"],"Martes":[null,null,null,null,"3° I","3° H","3° G"],"Miércoles":[null,null,null,null,"3° G","3° H","3° I"],"Jueves":[null,null,null,null,null,null,null],"Viernes":[null,null,null,null,null,null,null]}},{"id":33,"n":"ERENDIRA BECERRILM PAZ","h":"3","d":"ARTES","s":{"Lunes":[null,null,null,null,"3° J",null,null],"Martes":[null,null,null,null,null,null,null],"Miércoles":[null,null,null,null,null,null,"3° J"],"Jueves":[null,null,null,null,null,null,null],"Viernes":[null,null,null,"3° J",null,null,null]}},{"id":34,"n":"JAVIER CHAGOYA RINCÓN","h":"18, T, I","d":"ARTES","s":{"Lunes":[null,"1° H","1° G",{"g":"2° H","t":"edu_emo"},null,null,null],"Martes":[null,null,null,"1° I","1° H",{"g":"1° G","t":"int_cur"},"1° J"],"Miércoles":[null,null,null,"1° J","1° G","1° L","1° K"],"Jueves":[null,null,null,"1° I","1° K","1° J","1° L"],"Viernes":[null,null,"1° I","1° L","1° H","1° K","1° G"]}},{"id":35,"n":"DENISSE HAIDEE MARIANO CORONA","h":"15, T, I","d":"ARTES","s":{"Lunes":[null,null,null,null,"2° L","3° K","3° L"],"Martes":[null,null,null,null,"2° K",null,"2° J"],"Miércoles":[null,null,null,"2° K","3° L","2° L","2° J"],"Jueves":[null,null,null,{"g":"3° G","t":"int_cur"},{"g":"1° G","t":"edu_emo"},"3° K","3° L"],"Viernes":[null,null,null,"3° K","2° L","2° K","2° J"]}},{"id":36,"n":"ANDREA ABIGAIL DIOSDADO ARRIAGA","h":"9","d":"ARTES","s":{"Lunes":[null,null,null,null,null,null,null],"Martes":[null,null,null,null,null,null,null],"Miércoles":[null,null,null,null,"2° I","2° H","2° G"],"Jueves":[null,null,null,"2° I",null,"2° G","2° H"],"Viernes":[null,null,null,null,"2° H","2° I","2° G"]}},{"id":37,"n":"ALEJANDRA GUADALUPE RAMÍREZ ZANELLA","h":"6","d":"ED. FÍSICA","s":{"Lunes":[null,null,null,null,null,null,null],"Martes":[null,null,null,null,"2° G","2° I","2° H"],"Miércoles":[null,null,null,null,null,null,null],"Jueves":[null,null,null,null,"2° H","2° I","2° G"],"Viernes":[null,null,null,null,null,null,null]}},{"id":38,"n":"GIOSHEP OCTAVIO DINO CASTILLO 2°J","h":"18, T","d":"ED. FÍSICA","s":{"Lunes":[null,null,null,"3° K","3° I","3° L","3° H"],"Martes":[null,null,"2° L","3° J","3° G","3° K","2° K"],"Miércoles":["2° J",null,"2° L",{"g":"3° H","t":"edu_emo"},"3° H","3° I","3° G"],"Jueves":[null,null,"3° J",null,"3° L","2° J","2° K"],"Viernes":[null,null,null,null,null,null,null]}},{"id":39,"n":"LUÍS ENRIQUE ANTONIO ALCARAZ","h":"10, T, I","d":"ED. FÍSICA","s":{"Lunes":[null,null,null,null,null,null,null],"Martes":[null,null,null,null,null,null,null],"Miércoles":[null,null,null,null,null,null,null],"Jueves":[null,"1° L","1° K","1° H","1° I",{"g":"1° H","t":"edu_emo"},"1° J"],"Viernes":["1° L",null,"1° H","1° K","1° I",{"g":"1° J","t":"int_cur"},"1° J"]}},{"id":40,"n":"JUAN DANIEL MARCELO OROZCO","h":"2","d":"ED. FÍSICA","s":{"Lunes":["1° G",null,null,null,null,null,null],"Martes":[null,null,null,null,null,null,null],"Miércoles":[null,"1° G",null,null,null,null,null],"Jueves":[null,null,null,null,null,null,null],"Viernes":[null,null,null,null,null,null,null]}},{"id":41,"n":"JOSÉ NICOLÁS MARQUÉZ MARQUEZ 3°J","h":"12, T, I","d":"TECNOLOGÍA","s":{"Lunes":[null,null,null,"1° J","1° H","1° I",{"g":"1° K","t":"int_cur"}],"Martes":[null,null,null,"1° G","1° I",null,"1° H"],"Miércoles":[null,null,null,"1° H",null,null,null],"Jueves":[null,null,null,"1° J",null,{"g":"3° I","t":"edu_emo"},"1° G"],"Viernes":[null,null,null,"1° G","1° J",null,"1° I"]}},{"id":42,"n":"ELIZABETH CASTILLO CONTRERAS","h":"6","d":"TECNOLOGÍA","s":{"Lunes":[null,null,null,null,null,null,null],"Martes":[null,null,null,null,null,"3° G","3° H"],"Miércoles":[null,null,null,null,null,null,null],"Jueves":[null,null,null,null,"3° H","3° G",null],"Viernes":[null,null,null,null,"3° H",null,"3° G"]}},{"id":43,"n":"JUAN JESÚS SILVA MEDINA 1°K","h":"24, T, I","d":"TECNOLOGÍA","s":{"Lunes":[null,{"g":"2° H","t":"int_cur"},"2° G","2° L","2° K","1° L",null],"Martes":["2° L",null,"1° L","2° H","1° K","2° J",null],"Miércoles":[null,null,"2° G","2° H","1° K","2° I","2° K"],"Jueves":["2° K",null,"2° I","2° L","2° J",{"g":"1° K","t":"edu_emo"},null],"Viernes":["2° I","1° L","1° K","2° J","2° G","2° H",null]}},{"id":44,"n":"SHAYRA MARÍA PANTOJA JIMÉNEZ","h":"12, T, I","d":"TECNOLOGÍA","s":{"Lunes":[null,null,null,null,null,null,null],"Martes":["3° K",null,"3° L","3° I","3° J","3° L",null],"Miércoles":[null,"3° K",null,null,"3° J","3° L",null],"Jueves":[null,null,null,null,null,null,null],"Viernes":["3° J",{"g":"1° I","t":"edu_emo"},null,{"g":"2° L","t":"edu_emo"},"3° K","3° I","3° I"]}},{"id":45,"n":"GLADYS MABEL CRUZ GONZALEZ","h":"2 I, T","d":"INTEGRACIÓN CURRICULAR","s":{"Lunes":[null,null,null,null,null,null,{"g":"2° I","t":"int_cur"}],"Martes":[null,null,null,null,null,null,null],"Miércoles":[null,null,null,null,null,null,null],"Jueves":[null,null,null,null,null,null,{"g":"3° I","t":"int_cur"}],"Viernes":[null,null,null,null,null,null,{"g":"2° L","t":"int_cur"}]}}];
+
+    const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
+    const DAY_SHORT = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie'];
+    const MODULES = [
+      { num: 1, start: '14:00', end: '14:50', startMin: 840, endMin: 890 },
+      { num: 2, start: '14:50', end: '15:40', startMin: 890, endMin: 940 },
+      { num: 3, start: '15:40', end: '16:30', startMin: 940, endMin: 990 },
+      { num: 4, start: '16:30', end: '17:20', startMin: 990, endMin: 1040 },
+      { num: 5, start: '17:40', end: '18:30', startMin: 1060, endMin: 1110 },
+      { num: 6, start: '18:30', end: '19:20', startMin: 1110, endMin: 1160 },
+      { num: 7, start: '19:20', end: '20:10', startMin: 1160, endMin: 1210 }
+    ];
+
+    const ALL_GROUPS = [
+      '1° G', '1° H', '1° I', '1° J', '1° K', '1° L',
+      '2° G', '2° H', '2° I', '2° J', '2° K', '2° L',
+      '3° G', '3° H', '3° I', '3° J', '3° K', '3° L'
+    ];
+
+    function getTodayName() {
+      const d = new Date().getDay();
+      if (d >= 1 && d <= 5) return DAYS[d - 1];
+      return 'Lunes';
+    }
+
+    function getCurrentModuleIndex() {
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      for (let i = 0; i < MODULES.length; i++) {
+        if (mins >= MODULES[i].startMin && mins < MODULES[i].endMin) return i;
+      }
+      if (mins >= 1040 && mins < 1060) return 4; // Receso -> próximo módulo 5
+      return 0;
+    }
+
+    let state = {
+      mode: 'docente',
+      search: '',
+      selectedDay: getTodayName(),
+      selectedTeacherId: null,
+      selectedGroup: '1° G',
+      selectedModuleIdx: getCurrentModuleIndex(),
+      favTeacherId: localStorage.getItem('fav_teacher_id') ? Number(localStorage.getItem('fav_teacher_id')) : null,
+      favGroup: localStorage.getItem('fav_group') || null
+    };
+
+    function parseSlot(raw) {
+      if (!raw) return null;
+      if (typeof raw === 'string') return { g: raw, t: null, s: null };
+      return { g: raw.g || null, t: raw.t || null, s: raw.s || null };
+    }
+
+    function normalizeText(str) {
+      return (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    function getSlotClassAndBadge(slot, teacher) {
+      if (!slot || !slot.g) return { cls: 'free', badge: '' };
+      if (slot.t === 'int_cur') return { cls: 'int_cur', badge: 'Integración Curricular' };
+      if (slot.t === 'edu_emo') return { cls: 'edu_emo', badge: 'Educ. Socioemocional' };
+      if (slot.s === 'HISTORIA') return { cls: 'subj-hist', badge: 'HISTORIA' };
+      if (slot.s === 'FOCE') return { cls: 'subj-foce', badge: 'FOCE' };
+      if (slot.s === 'GEOGRAFÍA') return { cls: 'subj-geo', badge: 'GEOGRAFÍA' };
+      return { cls: '', badge: teacher ? teacher.d : '' };
+    }
+
+    function renderDayPills() {
+      return `
+        <div class="day-pills">
+          ${DAYS.map((d, idx) => `
+            <button class="day-pill ${state.selectedDay === d ? 'active' : ''}" data-day="${d}">
+              ${DAY_SHORT[idx]}
+            </button>
+          `).join('')}
+          <button class="day-pill ${state.selectedDay === 'SEMANA' ? 'active' : ''}" data-day="SEMANA">
+            Sem
+          </button>
+        </div>
+      `;
+    }
+
+    function renderSlotsForDay(teacher, dayName) {
+      const daySlots = teacher.s[dayName] || [];
+      let html = '<div class="slot-list">';
+      MODULES.forEach((mod, idx) => {
+        if (idx === 4) {
+          html += '<div class="recess-divider">RECESO · 17:20 – 17:40</div>';
+        }
+        const slot = parseSlot(daySlots[idx]);
+        const info = getSlotClassAndBadge(slot, null);
+        if (!slot || !slot.g) {
+          html += `
+            <div class="slot-row free">
+              <div class="slot-time">Módulo ${mod.num}<span>${mod.start}–${mod.end}</span></div>
+              <div class="slot-main"><span class="slot-group" style="font-weight:600;font-size:13px;">Hora libre</span></div>
+            </div>
+          `;
+        } else {
+          const extraTag = slot.s || info.badge;
+          html += `
+            <div class="slot-row ${info.cls}">
+              <div class="slot-time">Módulo ${mod.num}<span>${mod.start}–${mod.end}</span></div>
+              <div class="slot-main">
+                <span class="slot-group">${slot.g}</span>
+                ${extraTag ? `<span class="slot-tag">${extraTag}</span>` : ''}
+              </div>
+            </div>
+          `;
+        }
+      });
+      html += '</div>';
+      return html;
+    }
+
+    function renderTeacherDetail(teacher) {
+      const isPinned = state.favTeacherId === teacher.id;
+      const isMagdalena = teacher.id === 31;
+      const scheduleHtml = state.selectedDay === 'SEMANA'
+        ? DAYS.map(d => `
+            <div class="week-day-block">
+              <div class="week-day-title">${d}</div>
+              ${renderSlotsForDay(teacher, d)}
+            </div>
+          `).join('')
+        : renderSlotsForDay(teacher, state.selectedDay);
+
+      return `
+        <button class="back-btn" id="backToList">← Volver a la lista de docentes</button>
+        <div class="controls-card">
+          ${renderDayPills()}
+        </div>
+        <div class="detail-card">
+          <div class="detail-header">
+            <div>
+              <h2 class="detail-title">${teacher.n}</h2>
+              <div class="teacher-meta">
+                <span class="badge">${teacher.d}</span>
+                <span>Carga: ${teacher.h} hrs</span>
+              </div>
+              ${isMagdalena ? `
+                <div class="mag-breakdown">
+                  <span class="badge pill-hist">22h Historia (1°L, 3°G–3°K)</span>
+                  <span class="badge pill-foce">4h FOCE (2°G, 2°H)</span>
+                  <span class="badge pill-geo">4h Geografía (1°H)</span>
+                </div>
+              ` : ''}
+            </div>
+            <button class="pin-btn ${isPinned ? 'pinned' : ''}" id="pinTeacherBtn">
+              ${isPinned ? '★ Fijado' : '☆ Fijar'}
+            </button>
+          </div>
+          ${scheduleHtml}
+          <div class="legend">
+            <span><i class="dot" style="background:#dcfce7;border:1px solid #86efac;"></i> Integración Curricular</span>
+            <span><i class="dot" style="background:#fef3c7;border:1px solid #fde68a;"></i> Educ. Socioemocional</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDocenteView() {
+      if (state.selectedTeacherId !== null) {
+        const t = TEACHERS.find(x => x.id === state.selectedTeacherId);
+        if (t) return renderTeacherDetail(t);
+      }
+
+      const q = normalizeText(state.search);
+      const filtered = TEACHERS.filter(t =>
+        normalizeText(t.n).includes(q) || normalizeText(t.d).includes(q)
+      );
+
+      return `
+        <div class="controls-card">
+          <div class="search-row" style="margin-bottom:0;">
+            <input type="search" id="teacherSearch" class="search-input" placeholder="Buscar docente o asignatura..." value="${state.search}" />
+            ${state.search ? '<button class="clear-btn" id="clearSearch">Limpiar</button>' : ''}
+          </div>
+        </div>
+        <div class="teacher-list">
+          ${filtered.length ? filtered.map(t => `
+            <div class="teacher-item" data-tid="${t.id}">
+              <div>
+                <div class="teacher-name">${t.n}</div>
+                <div class="teacher-meta">
+                  <span class="badge">${t.d}</span>
+                  <span>${t.h} hrs</span>
+                </div>
+              </div>
+              <span style="color:#94a3b8;font-weight:700;">›</span>
+            </div>
+          `).join('') : '<div class="empty-state">No se encontraron docentes con ese criterio.</div>'}
+        </div>
+      `;
+    }
+
+    function renderGroupDaySlots(groupName, dayName) {
+      let html = '<div class="slot-list">';
+      MODULES.forEach((mod, idx) => {
+        if (idx === 4) {
+          html += '<div class="recess-divider">RECESO · 17:20 – 17:40</div>';
+        }
+        const matches = [];
+        TEACHERS.forEach(t => {
+          const slot = parseSlot((t.s[dayName] || [])[idx]);
+          if (slot && slot.g === groupName) {
+            matches.push({ teacher: t, slot });
+          }
+        });
+
+        if (matches.length === 0) {
+          html += `
+            <div class="slot-row free">
+              <div class="slot-time">Módulo ${mod.num}<span>${mod.start}–${mod.end}</span></div>
+              <div class="slot-main"><span class="slot-group" style="font-weight:600;font-size:13px;">Sin clase asignada</span></div>
+            </div>
+          `;
+        } else {
+          matches.forEach(m => {
+            const info = getSlotClassAndBadge(m.slot, m.teacher);
+            const subjLabel = m.slot.s || info.badge;
+            html += `
+              <div class="slot-row ${info.cls}">
+                <div class="slot-time">Módulo ${mod.num}<span>${mod.start}–${mod.end}</span></div>
+                <div class="slot-main">
+                  <div>
+                    <div class="slot-group" style="font-size:14px;">${subjLabel}</div>
+                    <div style="font-size:12px;opacity:0.85;">${m.teacher.n}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+        }
+      });
+      html += '</div>';
+      return html;
+    }
+
+    function renderGrupoView() {
+      const isPinned = state.favGroup === state.selectedGroup;
+      const scheduleHtml = state.selectedDay === 'SEMANA'
+        ? DAYS.map(d => `
+            <div class="week-day-block">
+              <div class="week-day-title">${d}</div>
+              ${renderGroupDaySlots(state.selectedGroup, d)}
+            </div>
+          `).join('')
+        : renderGroupDaySlots(state.selectedGroup, state.selectedDay);
+
+      return `
+        <div class="controls-card">
+          <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">SELECCIONA UN GRUPO</div>
+          <div class="group-grid">
+            ${ALL_GROUPS.map(g => `
+              <button class="group-chip ${state.selectedGroup === g ? 'active' : ''}" data-group="${g}">${g}</button>
+            `).join('')}
+          </div>
+          ${renderDayPills()}
+        </div>
+        <div class="detail-card">
+          <div class="detail-header">
+            <div>
+              <h2 class="detail-title">Grupo ${state.selectedGroup}</h2>
+              <div class="teacher-meta">Turno Vespertino</div>
+            </div>
+            <button class="pin-btn ${isPinned ? 'pinned' : ''}" id="pinGroupBtn">
+              ${isPinned ? '★ Fijado' : '☆ Fijar'}
+            </button>
+          </div>
+          ${scheduleHtml}
+        </div>
+      `;
+    }
+
+    function renderHoraView() {
+      const activeDay = state.selectedDay === 'SEMANA' ? getTodayName() : state.selectedDay;
+      const modIdx = state.selectedModuleIdx;
+      const mod = MODULES[modIdx];
+
+      const inClass = [];
+      const freeTeachers = [];
+
+      TEACHERS.forEach(t => {
+        const slot = parseSlot((t.s[activeDay] || [])[modIdx]);
+        if (slot && slot.g) {
+          inClass.push({ teacher: t, slot });
+        } else {
+          freeTeachers.push(t);
+        }
+      });
+
+      inClass.sort((a, b) => a.slot.g.localeCompare(b.slot.g));
+
+      return `
+        <div class="controls-card">
+          <div style="margin-bottom:10px;">
+            <select id="moduleSelect" class="select-input">
+              ${MODULES.map((m, idx) => `
+                <option value="${idx}" ${idx === modIdx ? 'selected' : ''}>
+                  Módulo ${m.num} (${m.start} – ${m.end})
+                </option>
+              `).join('')}
+            </select>
+          </div>
+          <div class="day-pills" style="grid-template-columns: repeat(5, 1fr);">
+            ${DAYS.map((d, idx) => `
+              <button class="day-pill ${activeDay === d ? 'active' : ''}" data-day="${d}">
+                ${DAY_SHORT[idx]}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="detail-card" style="margin-bottom:12px;">
+          <div class="detail-header">
+            <div>
+              <h2 class="detail-title">En clase · ${activeDay} M${mod.num}</h2>
+              <div class="teacher-meta">${inClass.length} grupos atendidos (${mod.start}–${mod.end})</div>
+            </div>
+          </div>
+          <div class="slot-list">
+            ${inClass.map(item => {
+              const info = getSlotClassAndBadge(item.slot, item.teacher);
+              const subjLabel = item.slot.s || info.badge;
+              return `
+                <div class="slot-row ${info.cls}">
+                  <div class="slot-time" style="font-size:15px;">${item.slot.g}</div>
+                  <div class="slot-main">
+                    <div>
+                      <div style="font-weight:700;font-size:13px;">${item.teacher.n}</div>
+                      <div style="font-size:11px;opacity:0.85;">${subjLabel}</div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-header">
+            <div>
+              <h2 class="detail-title">Docentes sin grupo asignado</h2>
+              <div class="teacher-meta">${freeTeachers.length} docentes disponibles / fuera de turno</div>
+            </div>
+          </div>
+          <div class="slot-list">
+            ${freeTeachers.map(t => `
+              <div class="slot-row free" style="grid-template-columns: 1fr;">
+                <div class="slot-main">
+                  <span style="font-weight:600;font-size:13px;color:#475569;">${t.n}</span>
+                  <span class="badge">${t.d}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFavBar() {
+      const favCont = document.getElementById('favContainer');
+      if (state.mode === 'docente' && state.favTeacherId && state.selectedTeacherId !== state.favTeacherId) {
+        const t = TEACHERS.find(x => x.id === state.favTeacherId);
+        if (t) {
+          favCont.innerHTML = `
+            <div class="fav-bar">
+              <span>★ <strong>${t.n}</strong></span>
+              <button id="openFavTeacher">Ver horario</button>
+            </div>
+          `;
+          document.getElementById('openFavTeacher').onclick = () => {
+            state.selectedTeacherId = t.id;
+            render();
+          };
+          return;
+        }
+      }
+      if (state.mode === 'grupo' && state.favGroup && state.selectedGroup !== state.favGroup) {
+        favCont.innerHTML = `
+          <div class="fav-bar">
+            <span>★ Grupo fijado: <strong>${state.favGroup}</strong></span>
+            <button id="openFavGroup">Ir al grupo</button>
+          </div>
+        `;
+        document.getElementById('openFavGroup').onclick = () => {
+          state.selectedGroup = state.favGroup;
+          render();
+        };
+        return;
+      }
+      favCont.innerHTML = '';
+    }
+
+    function render() {
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === state.mode);
+      });
+
+      renderFavBar();
+
+      const app = document.getElementById('app');
+      if (state.mode === 'docente') app.innerHTML = renderDocenteView();
+      else if (state.mode === 'grupo') app.innerHTML = renderGrupoView();
+      else app.innerHTML = renderHoraView();
+
+      bindEvents();
+    }
+
+    function bindEvents() {
+      const searchInput = document.getElementById('teacherSearch');
+      if (searchInput) {
+        searchInput.oninput = (e) => {
+          state.search = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const el = document.getElementById('teacherSearch');
+          if (el) {
+            el.focus();
+            el.setSelectionRange(pos, pos);
+          }
+        };
+      }
+
+      const clearBtn = document.getElementById('clearSearch');
+      if (clearBtn) {
+        clearBtn.onclick = () => {
+          state.search = '';
+          render();
+        };
+      }
+
+      document.querySelectorAll('.teacher-item').forEach(item => {
+        item.onclick = () => {
+          state.selectedTeacherId = Number(item.dataset.tid);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+        };
+      });
+
+      const backBtn = document.getElementById('backToList');
+      if (backBtn) {
+        backBtn.onclick = () => {
+          state.selectedTeacherId = null;
+          render();
+        };
+      }
+
+      document.querySelectorAll('.day-pill').forEach(pill => {
+        pill.onclick = () => {
+          state.selectedDay = pill.dataset.day;
+          render();
+        };
+      });
+
+      document.querySelectorAll('.group-chip').forEach(chip => {
+        chip.onclick = () => {
+          state.selectedGroup = chip.dataset.group;
+          render();
+        };
+      });
+
+      const moduleSelect = document.getElementById('moduleSelect');
+      if (moduleSelect) {
+        moduleSelect.onchange = (e) => {
+          state.selectedModuleIdx = Number(e.target.value);
+          render();
+        };
+      }
+
+      const pinTeacherBtn = document.getElementById('pinTeacherBtn');
+      if (pinTeacherBtn) {
+        pinTeacherBtn.onclick = () => {
+          if (state.favTeacherId === state.selectedTeacherId) {
+            state.favTeacherId = null;
+            localStorage.removeItem('fav_teacher_id');
+          } else {
+            state.favTeacherId = state.selectedTeacherId;
+            localStorage.setItem('fav_teacher_id', String(state.selectedTeacherId));
+          }
+          render();
+        };
+      }
+
+      const pinGroupBtn = document.getElementById('pinGroupBtn');
+      if (pinGroupBtn) {
+        pinGroupBtn.onclick = () => {
+          if (state.favGroup === state.selectedGroup) {
+            state.favGroup = null;
+            localStorage.removeItem('fav_group');
+          } else {
+            state.favGroup = state.selectedGroup;
+            localStorage.setItem('fav_group', state.selectedGroup);
+          }
+          render();
+        };
+      }
+    }
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.mode = btn.dataset.mode;
+        render();
+      };
+    });
+
+    function updateNetBadge() {
+      const badge = document.getElementById('netStatus');
+      if (!navigator.onLine) {
+        badge.textContent = 'Modo sin conexión';
+        badge.classList.add('is-offline');
+      } else {
+        badge.textContent = 'Listo sin conexión';
+        badge.classList.remove('is-offline');
+      }
+    }
+
+    window.addEventListener('online', updateNetBadge);
+    window.addEventListener('offline', updateNetBadge);
+    updateNetBadge();
+    render();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
